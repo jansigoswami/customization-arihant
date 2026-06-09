@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: unlisted-desk
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_FLUX_MODEL
+        value: "@cf/black-forest-labs/flux-2-klein-9b"
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: MAX_FILE_SIZE_MB
+        value: 10
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
