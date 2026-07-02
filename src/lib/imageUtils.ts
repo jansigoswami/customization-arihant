@@ -1,5 +1,24 @@
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
+export function isValidBase64(str: string): boolean {
+  if (!str || str.length === 0) return false
+  
+  // Remove data URL prefix if present
+  const base64 = str.includes(",") ? str.split(",")[1] : str
+  
+  // Check if the string is valid base64
+  const base64Regex = /^[A-Za-z0-9+/]*={0,2}$/
+  if (!base64Regex.test(base64)) return false
+  
+  // Try to decode it to ensure it's valid
+  try {
+    const decoded = Buffer.from(base64, "base64")
+    return decoded.length > 0
+  } catch {
+    return false
+  }
+}
+
 export function fileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()

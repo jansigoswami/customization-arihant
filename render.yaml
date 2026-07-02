@@ -7,12 +7,10 @@ services:
     buildCommand: npm install && npm run build
     startCommand: npm start
     envVars:
-      - key: CLOUDFLARE_ACCOUNT_ID
+      - key: OPENAI_API_KEY
         sync: false
-      - key: CLOUDFLARE_API_TOKEN
-        sync: false
-      - key: CLOUDFLARE_FLUX_MODEL
-        value: "@cf/black-forest-labs/flux-2-klein-9b"
+      - key: OPENAI_MODEL
+        value: gpt-4.1
       - key: NEXT_PUBLIC_APP_URL
         sync: false
       - key: MAX_FILE_SIZE_MB

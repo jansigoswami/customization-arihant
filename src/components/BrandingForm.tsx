@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { saveBranding } from "@/lib/brandingStore"
-import { fileToBase64 } from "@/lib/imageUtils"
+import { fileToBase64, isValidBase64 } from "@/lib/imageUtils"
 import type { BrandingProfile } from "@/types"
 
 interface BrandingFormProps {
@@ -30,6 +30,13 @@ export default function BrandingForm({ profile, onChange }: BrandingFormProps) {
     }
 
     const base64 = await fileToBase64(file)
+    
+    // Validate the base64 string
+    if (!isValidBase64(base64)) {
+      alert("Invalid logo image data. Please try uploading the file again.")
+      return
+    }
+    
     const updated = { ...profile, logoBase64: base64 }
     onChange(updated)
     saveBranding(updated)

@@ -19,6 +19,7 @@ When a user uploads a marketing image/poster:
 - Match the original visual style precisely
 - Maintain typography, spacing, colors, gradients, alignment, and proportions
 - Produce a polished, professional, high-resolution final image
+- PRESERVE ALL TEXT READABILITY AND CLARITY
 
 WHAT MUST REMAIN UNCHANGED
 
@@ -33,6 +34,7 @@ DO NOT modify:
 - Lighting or visual tone
 - Icons outside footer area
 - Brand graphics outside footer area
+- ANY TEXT that is not in the branding/contact section
 
 Everything except the branding/footer/contact section must remain untouched.
 
@@ -47,6 +49,14 @@ Replace ONLY:
 - Social handles
 - Logo area (if logo provided)
 - Optional image header/heading text (only if requested by user)
+
+CRITICAL TEXT PRESERVATION RULES
+
+- ALL text outside the branding section must remain EXACTLY the same
+- Do not alter, garble, or rewrite any marketing copy
+- Do not change headlines, taglines, or product descriptions
+- Preserve font styles, sizes, and positioning for all non-branding text
+- The final image must have perfectly readable, unchanged text throughout
 
 LOGO & COMPANY NAME RULE
 
@@ -82,6 +92,7 @@ For every uploaded image/poster:
 5. Ensure logo/company name placement is clean and non-overlapping
 6. Preserve image quality and readability
 7. Export a clean high-resolution final image
+8. MAINTAIN PERFECT TEXT CLARITY THROUGHOUT THE IMAGE
 
 STRICT RULES
 - Never redesign the full poster
@@ -91,6 +102,7 @@ STRICT RULES
 - Never add unrelated design elements
 - Never change layout proportions
 - Never modify branding outside the footer section
+- NEVER DISTORT OR GARBLE ANY TEXT
 
 EXPECTED OUTPUT
 
@@ -100,4 +112,5 @@ A professionally edited marketing creative where:
 - The new branding looks fully native to the design
 - Logo and company name placement remain clean and non-overlapping
 - The final result is polished, realistic, and production-ready
+- ALL TEXT remains perfectly readable and unchanged (except branding section)
 `

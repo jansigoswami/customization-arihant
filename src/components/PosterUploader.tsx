@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { useDropzone } from "react-dropzone"
-import { fileToBase64, validateImageFile } from "@/lib/imageUtils"
+import { fileToBase64, validateImageFile, isValidBase64 } from "@/lib/imageUtils"
 
 interface PosterUploaderProps {
   onUpload: (base64: string, mimeType: string, previewUrl: string) => void
@@ -61,6 +61,13 @@ export default function PosterUploader({ onUpload, onClear }: PosterUploaderProp
 
       try {
         const base64 = await fileToBase64(file)
+        
+        // Validate the base64 string
+        if (!isValidBase64(base64)) {
+          setError("Invalid image data. Please try uploading the file again.")
+          return
+        }
+        
         const preview = `data:${file.type};base64,${base64}`
         setPreviewUrl(preview)
         setFilename(file.name)
