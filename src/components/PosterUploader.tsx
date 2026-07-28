@@ -9,7 +9,7 @@ interface PosterUploaderProps {
   onClear: () => void
 }
 
-const MAX_FILE_SIZE_MB = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB) || 10
+const MAX_FILE_SIZE_MB = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB) || 100
 
 function DropzonePlaceholder() {
   return (
@@ -31,7 +31,7 @@ function DropzonePlaceholder() {
       </div>
       <p className="mb-1 text-sm text-text-primary">Drag & drop your poster image</p>
       <p className="text-xs text-text-secondary">
-        or click to browse — JPEG, PNG, WebP up to {MAX_FILE_SIZE_MB} MB
+        or click to browse — JPEG, PNG, WebP, PDF up to {MAX_FILE_SIZE_MB} MB
       </p>
     </div>
   )
@@ -85,6 +85,7 @@ export default function PosterUploader({ onUpload, onClear }: PosterUploaderProp
       "image/jpeg": [".jpg", ".jpeg"],
       "image/png": [".png"],
       "image/webp": [".webp"],
+      "application/pdf": [".pdf"],
     },
     maxFiles: 1,
     multiple: false,
@@ -106,15 +107,38 @@ export default function PosterUploader({ onUpload, onClear }: PosterUploaderProp
   }
 
   if (previewUrl) {
+    const isPdf = filename?.toLowerCase().endsWith('.pdf')
     return (
       <div className="rounded-md border border-border bg-bg-elevated p-4">
         <div className="mb-3 overflow-hidden rounded-md">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={previewUrl}
-            alt="Poster preview"
-            className="mx-auto max-h-[300px] w-full object-contain"
-          />
+          {isPdf ? (
+            <div className="mx-auto flex h-[300px] w-full items-center justify-center bg-bg-surface">
+              <div className="text-center">
+                <svg
+                  className="mx-auto mb-2 h-16 w-16 text-text-secondary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                  />
+                </svg>
+                <p className="text-sm text-text-secondary">PDF file</p>
+                <p className="text-xs text-text-muted">Will be converted to image for editing</p>
+              </div>
+            </div>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={previewUrl}
+              alt="Poster preview"
+              className="mx-auto max-h-[300px] w-full object-contain"
+            />
+          )}
         </div>
         <div className="flex items-center justify-between">
           <span className="truncate text-sm text-text-secondary">{filename}</span>
@@ -123,7 +147,7 @@ export default function PosterUploader({ onUpload, onClear }: PosterUploaderProp
             onClick={handleClear}
             className="shrink-0 text-sm text-accent hover:text-accent-hover"
           >
-            Change image ×
+            Change file ×
           </button>
         </div>
       </div>
@@ -160,7 +184,7 @@ export default function PosterUploader({ onUpload, onClear }: PosterUploaderProp
           {isDragActive ? "Drop your poster here" : "Drag & drop your poster image"}
         </p>
         <p className="text-xs text-text-secondary">
-          or click to browse — JPEG, PNG, WebP up to {MAX_FILE_SIZE_MB} MB
+          or click to browse — JPEG, PNG, WebP, PDF up to {MAX_FILE_SIZE_MB} MB
         </p>
       </div>
       {error && <p className="mt-2 text-sm text-error">{error}</p>}
